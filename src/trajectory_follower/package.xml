@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>trajectory_follower</name>
+  <version>0.1.0</version>
+  <description>
+    Equation-based trajectory following using Nav2 Controller Server only.
+    Generates mathematical trajectories (line, circle, ellipse, polynomial,
+    cubic spline, Bézier, sinusoidal) and sends them to Nav2 via FollowPath.
+  </description>
+  <maintainer email="ram2@todo.todo">ram2</maintainer>
+  <license>Apache-2.0</license>
+
+  <!-- ament_python build type -->
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <!-- Core ROS 2 dependencies -->
+  <depend>rclpy</depend>
+  <depend>nav_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>tf2_ros</depend>
+
+  <!-- Runtime-only Nav2 dependencies (we don't import them, just launch them) -->
+  <exec_depend>nav2_controller</exec_depend>
+  <exec_depend>nav2_lifecycle_manager</exec_depend>
+  <exec_depend>nav2_regulated_pure_pursuit_controller</exec_depend>
+  <exec_depend>nav2_costmap_2d</exec_depend>
+  <exec_depend>ros2launch</exec_depend>
+
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

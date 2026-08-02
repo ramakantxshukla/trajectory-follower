@@ -1,0 +1,127 @@
+# =============================================================================
+# Trajectory Parameters
+# =============================================================================
+#
+# WHY THIS FILE EXISTS:
+#   Separates trajectory configuration from controller configuration.
+#   You can change the trajectory shape, size, and resolution without
+#   touching the Nav2 controller parameters.
+#
+# PARAMETER REFERENCE:
+#   trajectory_type:
+#     One of: "line", "circle", "ellipse", "polynomial",
+#             "cubic_spline", "bezier", "sinusoidal"
+#
+#   All length parameters are in meters.
+#   All angle parameters are in radians.
+# =============================================================================
+
+trajectory_generator:
+  ros__parameters:
+    use_sim_time: true
+
+    # ── Trajectory Selection ────────────────────────────────────────────
+    # Which trajectory to generate
+    # Override at launch: trajectory_type:=circle
+    trajectory_type: "line"
+
+    # ── Sampling ────────────────────────────────────────────────────────
+    # Distance between consecutive waypoints (meters)
+    # DECREASE for smoother paths, INCREASE for fewer points (faster)
+    # Affects all trajectory types
+    sampling_distance: 0.05
+
+    # ── Frame ───────────────────────────────────────────────────────────
+    # Coordinate frame for the generated path (should match odom frame)
+    frame_id: "odom"
+
+    # ── Common Parameters ───────────────────────────────────────────────
+    # Starting position offset from current robot pose
+    # Normally left at 0,0 since use_current_pose=true uses robot's position
+    start_x: 0.0
+    start_y: 0.0
+
+    # ── Line Parameters ────────────────────────────────────────────────
+    # Length of straight line (meters)
+    line_length: 3.0
+    # Direction angle (radians) - 0 = along +x axis, π/2 = along +y axis
+    line_angle: 0.0
+
+    # ── Circle Parameters ──────────────────────────────────────────────
+    # Circle radius (meters)
+    # INCREASE for larger circle
+    circle_radius: 1.5
+    
+    # Circle center position relative to robot start
+    # Set circle_center_x = circle_radius to start circle at robot position
+    # The circle will start at robot and go forward in a loop
+    circle_center_x: 1.5  # Offset forward (m)
+    circle_center_y: 0.0  # Lateral offset (m)
+
+    # ── Ellipse Parameters ─────────────────────────────────────────────
+    # Semi-major axis (meters) - half the ellipse width
+    ellipse_a: 2.0
+    # Semi-minor axis (meters) - half the ellipse height
+    ellipse_b: 1.0
+    
+    # Ellipse center relative to robot start
+    # Set ellipse_center_x = ellipse_a to start at robot position
+    ellipse_center_x: 2.0  # Offset forward (m)
+    ellipse_center_y: 0.0  # Lateral offset (m)
+
+    # ── Polynomial Parameters ──────────────────────────────────────────
+    # Polynomial equation: y = c0 + c1*x + c2*x^2 + c3*x^3 + ...
+    # Example: [0.0, 0.0, 1.0, 0.0] = y = x^2 (parabola)
+    # Example: [0.0, 1.0, 0.0, 0.0] = y = x (diagonal line)
+    poly_coefficients: [0.0, 0.0, 1.0, 0.0]
+    
+    # X range for polynomial (meters)
+    # Path goes from x=0 to x=(poly_x_end - poly_x_start) forward
+    poly_x_start: -2.0  # Not used (always starts at 0)
+    poly_x_end: 2.0     # Effective range: 0 to 4.0m forward
+
+    # ── Sinusoidal Parameters ──────────────────────────────────────────
+    # Sine wave equation: y = amplitude * sin(frequency * x + phase)
+    # Creates a wave pattern forward from robot
+    sin_amplitude: 1.0      # Wave height (meters)
+    sin_frequency: 1.0      # Wave frequency (rad/m) - INCREASE for tighter waves
+    sin_phase: 0.0          # Phase shift (radians) - shifts wave left/right
+    sin_x_start: 0.0        # Not used (always starts at 0)
+    sin_x_end: 6.28         # Length forward (meters) - ~2π for one wavelength
+
+    # ── Bézier Curve Parameters ────────────────────────────────────────
+    # Control points define curve shape (relative to robot start)
+    # Cubic Bézier uses 4 control points, but supports any number ≥ 2
+    # First point should be [0, 0] to start at robot position
+    bezier_control_points_x: [0.0, 1.0, 2.0, 3.0]  # X coordinates (m)
+    bezier_control_points_y: [0.0, 2.0, -1.0, 1.0] # Y coordinates (m)
+
+    # ── Cubic Spline Parameters ────────────────────────────────────────
+    # Waypoints that the spline passes through exactly
+    # Natural cubic spline with C2 continuity (smooth acceleration)
+    # First point should be [0, 0] to start at robot position
+    spline_points_x: [0.0, 1.0, 2.0, 3.0, 4.0]  # X coordinates (m)
+    spline_points_y: [0.0, 1.0, 0.0, -1.0, 0.0] # Y coordinates (m)
+
+    # ── Publishing ──────────────────────────────────────────────────────
+    # Publish rate for the trajectory path (Hz)
+    # Set to 0 for one-shot publish (not recommended - use 1.0)
+    # INCREASE for more frequent updates, DECREASE to reduce traffic
+    publish_rate: 1.0
+
+    # Publish visualization markers for RViz
+    # Set to false to disable markers and reduce overhead
+    publish_markers: true
+
+follow_path_client:
+  ros__parameters:
+    use_sim_time: true
+
+    # Topic to subscribe for incoming paths (from trajectory_generator)
+    path_topic: "/trajectory"
+
+    # Controller plugin name (must match controller_server.yaml)
+    controller_id: "FollowPath"
+
+    # Goal checker plugin name (must match controller_server.yaml)
+    goal_checker_id: "general_goal_checker"

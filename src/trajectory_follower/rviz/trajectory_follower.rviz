@@ -1,0 +1,45 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Value: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Value: true
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/Path
+      Name: Trajectory
+      Value: true
+      Topic:
+        Value: /trajectory
+      Color: 0; 255; 0
+      Line Style: Lines
+    - Class: rviz_default_plugins/MarkerArray
+      Name: TrajectoryMarkers
+      Value: true
+      Topic:
+        Value: /trajectory_markers
+    - Class: rviz_default_plugins/Odometry
+      Name: Odometry
+      Value: true
+      Topic:
+        Value: /bumperbot_controller/odom
+      Keep: 100
+  Global Options:
+    Fixed Frame: odom
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: TopDown
+      Scale: 50
+      X: 0
+      Y: 0
