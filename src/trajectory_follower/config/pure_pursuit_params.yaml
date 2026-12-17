@@ -1,0 +1,117 @@
+# =============================================================================
+# Pure Pursuit Controller Parameters
+# =============================================================================
+#
+# This configuration file contains all tunable parameters for the pure pursuit
+# path following controller.
+#
+# TUNING GUIDE:
+#
+# 1. Lookahead Distance:
+#    - INCREASE for smoother but wider turns (robot cuts corners less)
+#    - DECREASE for tighter path following (robot follows path more precisely)
+#    - Rule of thumb: 0.5-1.0 seconds of travel at desired velocity
+#
+# 2. Desired Linear Velocity:
+#    - INCREASE for faster following (may reduce tracking accuracy)
+#    - DECREASE for more precise tracking (slower but more accurate)
+#
+# 3. Speed Regulation:
+#    - Enable regulate_speed_on_curves to slow down on sharp turns
+#    - Adjust curvature_slow_down_factor to control how much to slow down
+#    - Higher factor = more aggressive slowdown on curves
+#
+# 4. Velocity Scaled Lookahead:
+#    - Enable to make lookahead distance proportional to velocity
+#    - Good for varying speed trajectories
+#    - Lookahead = velocity * lookahead_time
+#
+# =============================================================================
+
+pure_pursuit_controller:
+  ros__parameters:
+    # ── Path and Topics ───────────────────────────────────────────────
+    path_topic: "/trajectory"
+    odom_topic: "/odom"
+    cmd_vel_topic: "/cmd_vel"
+    
+    # ── Controller Frequency ──────────────────────────────────────────
+    # How often the control loop runs (Hz)
+    # Higher = smoother control but more CPU
+    # Lower = less smooth but more efficient
+    controller_frequency: 20.0
+    
+    # ── Lookahead Parameters ──────────────────────────────────────────
+    # Fixed lookahead distance (m) when velocity scaling is disabled
+    # This is the distance ahead on the path that the robot aims for
+    lookahead_distance: 0.5
+    
+    # Min/max bounds for lookahead distance (m)
+    min_lookahead_distance: 0.3
+    max_lookahead_distance: 1.0
+    
+    # Velocity-scaled lookahead (alternative to fixed distance)
+    # If true: lookahead = velocity * lookahead_time
+    # If false: lookahead = lookahead_distance (fixed)
+    use_velocity_scaled_lookahead: false
+    
+    # Lookahead time (s) - only used if velocity scaling is enabled
+    # Determines how many seconds ahead to look based on current velocity
+    lookahead_time: 1.5
+    
+    # ── Velocity Parameters ───────────────────────────────────────────
+    # Target linear velocity (m/s) the robot tries to maintain
+    desired_linear_velocity: 0.3
+    
+    # Minimum linear velocity (m/s) - robot won't go slower than this
+    min_linear_velocity: 0.05
+    
+    # Maximum linear velocity (m/s) - robot won't go faster than this
+    max_linear_velocity: 0.5
+    
+    # Maximum angular velocity (rad/s) - limits rotation speed
+    max_angular_velocity: 2.0
+    
+    # ── Speed Regulation ──────────────────────────────────────────────
+    # Enable speed regulation based on path curvature
+    # If true, robot slows down on sharp turns
+    regulate_speed_on_curves: true
+    
+    # Curvature slow down factor - controls how aggressively to slow down
+    # Higher value = more slowdown on curves
+    # Range: 0.1 (gentle) to 2.0 (aggressive)
+    curvature_slow_down_factor: 0.5
+    
+    # ── Goal Tolerance ────────────────────────────────────────────────
+    # Distance (m) from goal point to consider goal reached
+    # DECREASE for more precise goal reaching
+    # INCREASE if robot oscillates near goal
+    goal_tolerance: 0.2
+
+# =============================================================================
+# Parameter Presets for Different Scenarios
+# =============================================================================
+#
+# SLOW & PRECISE:
+#   desired_linear_velocity: 0.2
+#   lookahead_distance: 0.4
+#   curvature_slow_down_factor: 1.0
+#
+# FAST & SMOOTH:
+#   desired_linear_velocity: 0.5
+#   lookahead_distance: 0.8
+#   curvature_slow_down_factor: 0.3
+#
+# TIGHT TURNS:
+#   desired_linear_velocity: 0.25
+#   lookahead_distance: 0.3
+#   regulate_speed_on_curves: true
+#   curvature_slow_down_factor: 1.5
+#
+# VARIABLE SPEED:
+#   use_velocity_scaled_lookahead: true
+#   lookahead_time: 1.0
+#   min_lookahead_distance: 0.3
+#   max_lookahead_distance: 1.2
+#
+# =============================================================================

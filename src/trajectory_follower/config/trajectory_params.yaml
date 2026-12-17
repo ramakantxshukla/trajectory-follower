@@ -43,31 +43,31 @@ trajectory_generator:
 
     # ── Line Parameters ────────────────────────────────────────────────
     # Length of straight line (meters)
-    line_length: 3.0
+    line_length: 2.0
     # Direction angle (radians) - 0 = along +x axis, π/2 = along +y axis
     line_angle: 0.0
 
     # ── Circle Parameters ──────────────────────────────────────────────
     # Circle radius (meters)
     # INCREASE for larger circle
-    circle_radius: 1.5
+    circle_radius: 0.80
     
     # Circle center position relative to robot start
     # Set circle_center_x = circle_radius to start circle at robot position
     # The circle will start at robot and go forward in a loop
-    circle_center_x: 1.5  # Offset forward (m)
-    circle_center_y: 0.0  # Lateral offset (m)
+    circle_center_x: 0.80  # Offset forward (m)
+    circle_center_y: -0.10  # Lateral offset (m)
 
     # ── Ellipse Parameters ─────────────────────────────────────────────
     # Semi-major axis (meters) - half the ellipse width
-    ellipse_a: 2.0
+    ellipse_a: 1.0
     # Semi-minor axis (meters) - half the ellipse height
-    ellipse_b: 1.0
+    ellipse_b: 0.50
     
     # Ellipse center relative to robot start
     # Set ellipse_center_x = ellipse_a to start at robot position
-    ellipse_center_x: 2.0  # Offset forward (m)
-    ellipse_center_y: 0.0  # Lateral offset (m)
+    ellipse_center_x: 1.0  # Offset forward (m)
+    ellipse_center_y: 0.05  # Lateral offset (m)
 
     # ── Polynomial Parameters ──────────────────────────────────────────
     # Polynomial equation: y = c0 + c1*x + c2*x^2 + c3*x^3 + ...
